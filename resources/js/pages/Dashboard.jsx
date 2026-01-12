@@ -4,7 +4,7 @@ const Dashboard = () => {
   return (
     <div>
         This is Dashboard
-        <Button label="Primary" variant="primary" />
+        {/* <Button label="Primary" variant="primary" /> */}
     </div>
   )
 }
