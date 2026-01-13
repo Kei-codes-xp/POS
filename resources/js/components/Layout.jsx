@@ -1,17 +1,15 @@
-import Nav from './Nav'
-
-const Layout = ({children})=>{
+import Nav from "./Nav";
+const Layout = ({ children }) => {
     return (
-        <div className='flex h-screen'>
-
-            <Nav/>
-            
-            <main className="h-4/5 w-10/12 mt-20 rounded-md border-2 border-gray-300 shadow-md p-6 overflow-auto">
-                {children}
-            </main>
+        <div className="flex h-screen">
+            <Nav />
+            <div className="flex  gap-10 w-full">
+                <main className="flex w-full">
+                    {children}
+                </main>
+            </div>
         </div>
-
-    )
-}
+    );
+};
 
 export default Layout;

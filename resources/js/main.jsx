@@ -3,6 +3,7 @@ import Dashboard from "./pages/Dashboard";
 import Menu from "./pages/Menu";
 import Settings from "./pages/Settings";
 import Layout from "./components/Layout";
+import Nav from "./components/Nav";
 
 export default function Main() {
   return (
@@ -13,9 +14,9 @@ export default function Main() {
         <Route
           path="/dashboard"
           element={
-            <Layout>
+            <Nav>
               <Dashboard />
-            </Layout>
+            </Nav>
           }
         />
 
