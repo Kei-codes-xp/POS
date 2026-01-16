@@ -2,7 +2,7 @@ import React from "react";
 import { FiShoppingCart, FiMinus, FiPlus, } from "react-icons/fi";
 import IconButton from "./IconButton";
 import Button from "./Button";
-const Cart = ({items, onRemove, onAdd, onClick}) => {
+const Cart = ({items, onRemove, onAdd, setPaymentOpen}) => {
     
     return (
         <div className="h-full">
@@ -69,7 +69,8 @@ const Cart = ({items, onRemove, onAdd, onClick}) => {
             <Button 
             label="Place Order"
             variant="primary"
-            onClick={onClick}
+            disabled={items.length === 0}
+            onClick={()=>setPaymentOpen(true)}
             className="mt-4 w-full font-bold text-xl"/>
         </div>
     );
