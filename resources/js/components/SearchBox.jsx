@@ -1,11 +1,10 @@
 import React from "react";
 import { useState } from "react";
 
-function SearchBox() {
-    const [query, setQuery] = useState("");
+function SearchBox({query, setQuery}) {
 
     return (
-        <div className="mb-20">
+        <div className="mb-5 px-20">
             <input
                 type="text"
                 className="w-full p-3 border border-gray-100 rounded-md bg-[oklch(92.9%_0.013_255.508)] outline-none focus:outline-none"

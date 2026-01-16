@@ -1,40 +1,30 @@
-export default function Button({ label, variant = 'primary' }) {
+export default function Button({
+  label,
+  variant = "primary",
+  onClick,
+  disabled = false,
+  className,
+}) {
+  const variants = {
+    primary: "bp-2 rounded-md bg-[oklch(29.3%_0.066_243.157)] text-white hover:bg-[oklch(26.3%_0.066_243.157)]",
+    secondary: "bg-slate-500 hover:bg-slate-600",
+    danger: "bg-red-600 hover:bg-red-700",
+    success: "bg-green-600 hover:bg-green-700",
+  };
 
-    const variants = {
-        primary: {
-            backgroundColor: '#2563eb',
-            color: '#ffffff',
-        },
-        secondary: {
-            backgroundColor: '#64748b',
-            color: '#ffffff',
-        },
-        danger: {
-            backgroundColor: '#dc2626',
-            color: '#ffffff',
-        },
-        success: {
-            backgroundColor: '#16a34a',
-            color: '#ffffff',
-        },
-    };
-
-    const baseStyle = {
-        padding: '10px 20px',
-        border: 'none',
-        borderRadius: '6px',
-        fontSize: '14px',
-        cursor: 'pointer',
-    };
-
-    const buttonStyle = {
-        ...baseStyle,
-        ...(variants[variant] || variants.primary),
-    };
-
-    return (
-        <button style={buttonStyle}>
-            {label}
-        </button>
-    );
+  return (
+    <button
+      onClick={onClick}
+      disabled={disabled}
+      className={`
+        px-5 py-2 rounded-md text-sm font-medium text-white
+        transition-colors duration-200
+        ${variants[variant] || variants.primary}
+        ${disabled ? "opacity-50 cursor-not-allowed" : "cursor-pointer"}
+        ${className}
+      `}
+    >
+      {label}
+    </button>
+  );
 }

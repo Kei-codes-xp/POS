@@ -1,40 +1,38 @@
-import React from 'react'
+import React, { useEffect, useState } from 'react'
 import MenuItem from './MenuItem';
 
-const MenuGrid = ({onAdd}) => {
-        const items = [
-        {
-            id: 1,
-            name: 'Burger Snack',
-            price: 200.0,
-            image: "/img/shope-1.png",
-            description: 'this is sample description of a delicious meal',
-        },
-        {
-            id: 2,
-            name: 'Family Pack',
-            price: 200.0,
-            image: "/img/shope-2.png",
-            description: 'this is sample description of a delicious meal',
-        },
-        {
-            id: 3,
-            name: 'Combo Burger',
-            price: 200.0,
-            image: "/img/shope-3.png",
-            description: 'this is sample description of a delicious meal',
-        },
-        {
-            id: 4,
-            name: 'Biff Burger',
-            price: 200.0,
-            image: "/img/shope-4.png",
-            description: 'this is sample description of a delicious meal',
-        },
-    ];
+const MenuGrid = ({onAdd, selectedCategory, query }) => {
+    const [items, setItems] = useState([]); 
+    const [loading, setLoading] = useState(true);
+    
+
+    useEffect(()=> {
+        fetch("http://127.0.0.1:8001/api/products")
+        .then(res=>res.json())
+        .then(data => {
+            setItems(data);
+            setLoading(false);
+        })
+        .catch(err => {
+            console.error(err);
+            setLoading(false);
+        })
+    },[])
+
+    const filteredItems = items.filter(item => {
+        const matchesCategory = 
+        selectedCategory === "all" ||
+        item.category === selectedCategory;
+
+        const matchesSearch = item.name.toLowerCase().includes(query.toLowerCase());
+        return matchesCategory && matchesSearch;
+
+    })
+    
+
   return (
-    <div className='grid grid-cols-3 gap-4'>
-        {items.map(item => (
+    <div className='grid grid-cols-4 gap-4'>
+        {filteredItems.map(item => (
             <MenuItem 
             key={item.id} 
             {...item}
