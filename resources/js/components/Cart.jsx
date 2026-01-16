@@ -16,7 +16,7 @@ const Cart = ({items, onRemove, onAdd, setPaymentOpen}) => {
                
                {items.map((item) => (
  
-                <div key={item.id} className="flex items-center gap-4 mb-4 bg-[oklch(97.9%_0.013_255.508)] shadow-sm px-2">
+                <div key={item.id} className="flex items-center gap-4 mb-4 bg-gradient-to-b from-[oklch(97.9%_0.013_255.508)] to-white shadow-sm px-2">
                 <div className="h-30 w-30 flex-shrink-0 py-1">
                     <img
                     src={item.image}
@@ -58,7 +58,7 @@ const Cart = ({items, onRemove, onAdd, setPaymentOpen}) => {
                 </div>
                ))}
             </div>
-            <div className="h-1/5 border-x-0 border-b-0 border-t-3 border-gray-600 border-dashed border-1">                
+            <div className="h-1/11 border-x-0 border-b-0 border-t-3 border-gray-600 border-dashed border-1">                
             {items.length > 0 && (
                 <div className="mt-4 font-bold flex justify-between w-full"> 
                     <p className="text-[oklch(26.3%_0.066_243.157)]">Total:</p>
@@ -71,7 +71,7 @@ const Cart = ({items, onRemove, onAdd, setPaymentOpen}) => {
             variant="primary"
             disabled={items.length === 0}
             onClick={()=>setPaymentOpen(true)}
-            className="mt-4 w-full font-bold text-xl"/>
+            className=" w-full font-bold text-xl"/>
         </div>
     );
 };

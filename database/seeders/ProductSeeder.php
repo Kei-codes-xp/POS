@@ -49,6 +49,34 @@ class ProductSeeder extends Seeder
             'description' => 'this is sample description of a delicious meal',
             'category' => 'pizza',
         ],
+        [
+            'name' => 'Cappuccino',
+            'price' => 150,
+            'image' => '/img/cf_product1.png',
+            'description' => 'this is sample description of a delicious coffee',
+            'category' => 'drinks',
+        ],
+        [
+            'name' => 'Espresso',
+            'price' => 150,
+            'image' => '/img/cf_product2.png',
+            'description' => 'this is sample description of a delicious coffee',
+            'category' => 'drinks',
+        ],
+        [
+            'name' => 'Americano',
+            'price' => 150,
+            'image' => '/img/cf_product3.png',
+            'description' => 'this is sample description of a delicious coffee',
+            'category' => 'drinks',
+        ],
+        [
+            'name' => 'Caffe Latte',
+            'price' => 150,
+            'image' => '/img/cf_product4.png',
+            'description' => 'this is sample description of a delicious coffee',
+            'category' => 'drinks',
+        ],
     ]);
     }
 }

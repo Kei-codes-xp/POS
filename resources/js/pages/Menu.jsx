@@ -87,18 +87,23 @@ const Menu = () => {
     const change = Math.max(0, cash - total);
 
     return (
-        <div className="w-full flex gap-10">
-          <div className="h-4/5 w-5/7  rounded-md border-2 border-gray-300 shadow-md p-6 overflow-auto">
-            <SearchBox query={query} setQuery={setQuery} />
-            <CategoryFilter 
-            selectedCategory={selectedCategory}
-            setSelectedCategory={setSelectedCategory}
-            />
-            <MenuGrid 
-            onAdd={addToCart} 
-            selectedCategory={selectedCategory}
-            query={query} 
-            />
+        <div className="w-full flex gap-10 h-full">
+          <div className="h-full w-5/7 rounded-lg bg-white shadow-md overflow-hidden border border-gray-200 flex flex-col">
+            <div className="sticky top-0 z-10 bg-white p-6 border-b border-gray-200">
+              <SearchBox query={query} setQuery={setQuery} />
+              <CategoryFilter 
+              selectedCategory={selectedCategory}
+              setSelectedCategory={setSelectedCategory}
+              />
+            </div>
+            
+            <div className="flex-1 overflow-y-auto p-6">
+              <MenuGrid 
+              onAdd={addToCart} 
+              selectedCategory={selectedCategory}
+              query={query} 
+              />
+            </div>
           </div>
           <Modal
             isOpen={isPaymentOpen}
@@ -158,15 +163,13 @@ const Menu = () => {
             </div>
         </Modal>
 
-            <div className="h-4/5 w-2/8  p-6 overflow-auto">
+            <div className="h-full w-2/8 p-0">
               <Cart 
               items={cartItems} 
               onAdd={addToCart}
               onRemove={deductQty} 
               setPaymentOpen={setPaymentOpen}
               />
-
-
             </div>
 
         </div>
